@@ -11,4 +11,4 @@
 - [Registered End-to-End Network Services](services.md)
 - [Deployment Time Measurements](time.md)
 - [Logging](logs.md)
-- [Swagger](swagger.md)
+- [Swagger](swagger)
