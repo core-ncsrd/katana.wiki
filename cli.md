@@ -8,7 +8,7 @@ The structure of each command is `katana <target_component> <action> [argument]`
 | target | description |
 | ------ | ------ |
 | slice | deployed slices |
-| service | registered end-to-end services |
+| sst | supported sst by the platform |
 | nfvo | registered NFVO instances |
 | wim | registered WIM instances |
 | vim | registered VIM instances | 
