@@ -1,2 +1,0 @@
-# Registered End-to-End Network Services
-Katana Slice Manager gives the option to register some end-to-end services before the slice creation phase. The registered slices contain information regarding the placement of the NSs contained in a slice and the configuration of the WAN Transport network that interconnects the different domains of the slice. 
