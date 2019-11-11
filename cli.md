@@ -2,7 +2,7 @@
 Alongside Katana Slice Manager, a CLI tool is installed that consumes Katana's REST APIs described in [NBI page](nbi.md)
 
 ## Command Structure
-The structure of each command is `katana <target_component> <action> [argument]`
+The structure of each command is `katana <target_component> <action> [argument] [options]`
 > You can use the `--help` option for the manual
 ## Target Components
 | target | description |
@@ -22,6 +22,10 @@ The structure of each command is `katana <target_component> <action> [argument]`
 | add -f \<config-file\> | Add a new instance of the defined target |
 | rm \<id\> | Remove an instance of the defined target |
 | update \<id> | Update an instance of the defined target | 
+
+## Arguments & Options
+* Arguments are the id of the target component
+* Options: -f file for add or update actions
 
 ## Examples
 ```
