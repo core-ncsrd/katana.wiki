@@ -11,8 +11,8 @@ The supported SST contains the following information:
 
 ## Use
 Before the slice creation phase, Katana admin must add the supported SST by the underlying platform. There are three ways to do that: 
-* Use the REST API at http://<katana_IP>:8001/api/sst. Refer to for more information regarding this API.
-* Use the `katana sst <action> [id] [-f file]` command. Refer to for more information regarding this command.
+* Use the REST API at http://<katana_IP>:8001/api/sst. Refer [NBI REST API docs](nbi) to for more information regarding this API.
+* Use the `katana sst <action> [id] [-f file]` command. Refer to [katana cli tool docs](cli) for more information regarding this command.
 * Use the Web UI.
 
 ## The JSON Schema model for the supported SST:
