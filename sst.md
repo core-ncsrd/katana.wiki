@@ -18,6 +18,8 @@ Before the slice creation phase, Katana admin must add the supported SST by the 
 * Use the Web UI(gui).
 Katana Slice Manager will use the supported SST during the Slice Mapping Phase (after receiving a slice creation request) in order to map the requested slice with a supported one by the underlying platform.
 
+> Example [supported sst files](https://github.com/medianetlab/katana-slice_manager/tree/master/example_config_files/Slices)
+
 ## The JSON Schema model for the supported SST:
 ```
 {

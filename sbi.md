@@ -18,3 +18,5 @@ Current version of the Slice Manager supports the following components:
 Katana Slice Manager communicates with these components using REST APIs
 
 ## Component Configuration Files
+- [JSON Model](https://github.com/medianetlab/katana-slice_manager/tree/master/katana-schemas/components)
+- [Examples](https://github.com/medianetlab/katana-slice_manager/tree/master/example_config_files/SB_components)

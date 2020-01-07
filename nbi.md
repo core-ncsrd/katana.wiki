@@ -9,7 +9,7 @@ You can reach Katana Slice Manager at **[http://<katana_ip>:8000](http://<katana
 | ------ | ------ | ------ | ------ |
 | GET | /api/slice | - | Returns a list of slices and their details | 
 | GET | /api/slice/<slice_id\> | - | Returns the details of specific slice |
-| POST| /api/slice | [GST Example]() | Adds a new network slice |
+| POST| /api/slice | [GST Example](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/gst_model.json) | Adds a new network slice |
 | GET | /api/slice/<slice_id\>/time | - | Returns Deployment time report |
 
 ### Examples
@@ -118,11 +118,11 @@ http://10.100.129.104:8000/api/slice/b8a8465d-3499-458c-bfda-5610e5dab8f1
 
 | Method | URI | Data | Description |
 | ------ | ------ | ------ | ------ |
-| GET | /api/sst | - | Returns a list of registered services and their details | 
-| GET | /api/sst/<sst_id\> | - | Returns the details of specific service |
-| POST| /api/sst | [sst Config file]() | Add a new registered service |
-| DELETE | /api/sst/<sst_id\> | - | Removes a registered service |
-| PUT | /api/sst/<sst_id\> | [service Config file]() | Updates a registered service |
+| GET | /api/sst | - | Returns a list of supprted sst and their details | 
+| GET | /api/sst/<sst_id\> | - | Returns the details of specific sst |
+| POST| /api/sst | [sst Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/supported_sst_model.json) | Add a new supported sst |
+| DELETE | /api/sst/<sst_id\> | - | Removes a supported sst |
+| PUT | /api/sst/<sst_id\> | [service Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/supported_sst_model.json) | Updates a registered service |
 
 ### Examples
 ```
@@ -203,9 +203,9 @@ curl -XGET  http://10.100.129.104:8000/api/sst/75013b86-2676-47b3-8f73-29fbf99ce
 | ------ | ------ | ------ | ------ |
 | GET | /api/nfvo | - | Returns a list of NFVO and their details | 
 | GET | /api/nfvo/<nfvo_id\> | - | Returns the details of specific NFVO |
-| POST| /api/nfvo | [NFVO Config file]() | Add a new NFVO instance |
+| POST| /api/nfvo | [NFVO Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/components/nfvo_model.json) | Add a new NFVO instance |
 | DELETE | /api/nfvo/<nfvo_id\> | - | Removes an NFVO instance |
-| PUT | /api/nfvo/<nfvo_id\> | [NFVO Config file]() | Updates a registered NFVO info |
+| PUT | /api/nfvo/<nfvo_id\> | [NFVO Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/components/nfvo_model.json) | Updates a registered NFVO info |
 
 ### Examples
 ```
@@ -260,9 +260,9 @@ curl -XGET  http://10.100.129.104:8000/api/nfvo/1280229b-c25d-4fa6-b420-5eafb46c
 | ------ | ------ | ------ | ------ |
 | GET | /api/wim | - | Returns a list of WIM and their details | 
 | GET | /api/wim/<wim_id\> | - | Returns the details of specific WIM |
-| POST| /api/wim | [WIM Config file]() | Add a new WIM instance |
+| POST| /api/wim | [WIM Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/components/wim_model.json) | Add a new WIM instance |
 | DELETE | /api/wim/<wim_id\> | - | Removes a WIM instance |
-| PUT | /api/wim/<wim_id\> | [WIM Config file]() | Updates a registered WIM info |
+| PUT | /api/wim/<wim_id\> | [WIM Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/components/wim_model.json) | Updates a registered WIM info |
 
 ### Examples
 ```
@@ -303,9 +303,9 @@ curl -XGET  http://10.100.129.104:8000/api/wim/6ee47f45-51cb-46e9-a4bf-60a11f86f
 | ------ | ------ | ------ | ------ |
 | GET | /api/vim | - | Returns a list of VIM and their details | 
 | GET | /api/vim/<vim_id\> | - | Returns the details of specific VIM |
-| POST| /api/vim | [VIM Config file]() | Add a new VIM instance |
+| POST| /api/vim | [VIM Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/components/vim_model.json) | Add a new VIM instance |
 | DELETE | /api/vim/<vim_id\> | - | Removes a VIM instance |
-| PUT | /api/vim/<vim_id\> | [VIM Config file]() | Updates a registered VIM info |
+| PUT | /api/vim/<vim_id\> | [VIM Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/components/vim_model.json) | Updates a registered VIM info |
 
 ### Examples
 ```
@@ -362,9 +362,9 @@ curl -XGET  http://10.100.129.104:8000/api/vim/391b1daa-4b99-4006-b9af-b242eb46a
 | ------ | ------ | ------ | ------ |
 | GET | /api/ems | - | Returns a list of EMS and their details | 
 | GET | /api/ems/<ems_id\> | - | Returns the details of specific EMS |
-| POST| /api/ems | [EMS Config file]() | Add a new EMS instance |
+| POST| /api/ems | [EMS Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/components/ems_model.json) | Add a new EMS instance |
 | DELETE | /api/ems/<ems_id\> | - | Removes a EMS instance |
-| PUT | /api/ems/<ems_id\> | [EMS Config file]() | Updates a registered EMS info |
+| PUT | /api/ems/<ems_id\> | [EMS Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/components/ems_model.json) | Updates a registered EMS info |
 
 ### Examples
 ```
@@ -411,9 +411,9 @@ curl -XGET  http://10.100.129.104:8000/api/ems/7264a56d-e419-4731-b3f9-78976dc80
 | ------ | ------ | ------ | ------ |
 | GET | /api/pdu | - | Returns a list of PDUs and their details | 
 | GET | /api/pdu/<pdu_id\> | - | Returns the details of specific PDU |
-| POST| /api/pdu | [PDU Config file]() | Add a new PDU instance |
+| POST| /api/pdu | [PDU Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/components/pdu_model.json) | Add a new PDU instance |
 | DELETE | /api/pdu/<pdu_id\> | - | Removes a PDU instance |
-| PUT | /api/pdu/<pdu_id\> | [PDU Config file]() | Updates a registered PDU info |
+| PUT | /api/pdu/<pdu_id\> | [PDU Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/components/pdu_model.json) | Updates a registered PDU info |
 
 ### Examples
 ```
