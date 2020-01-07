@@ -8,7 +8,7 @@
 - [Katana Web UI](gui)
 - [Generic network Slice Template (GST)](gst)
 - [Supported SST](sst)
-- [Integration with TAP](tap)
+- [Integration with Coordination Layer (TAP)](tap)
 - [SBI](sbi)
 - [Deployment Time Measurements](time)
 - [Logging](logs)

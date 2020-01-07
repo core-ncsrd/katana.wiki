@@ -14,7 +14,7 @@ This will build the necessary docker container images on the system. It will als
 ## Start katana
 You can run katana with or without the web UI module. To start the katana slice manager without the web UI, run the `./start.sh`. To start both katana and web UI, run the `./start-ui.sh`. Note that you might need root privileges, depending on whether your user can run docker commands or not. This will initiate the container images that were built during the previous step.
 ## Use katana
-> There are three ways to interact with Katana Slice Manager: (1) The [Katana CLI tool](cli), (2) REST APIs of [NBI](nmi) and (3) the [Web UI](gui).
+> There are three ways to interact with Katana Slice Manager: (1) The [Katana CLI tool](cli), (2) REST APIs of [NBI](nbi) and (3) the [Web UI](gui).
 ### Katana Admin Configuration
 Before start using Katana for the management of network slices, the administrator of Katana has to execute some configuration steps:
 1. Register MANO layer components to the slice manager:
