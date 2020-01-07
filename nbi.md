@@ -8,9 +8,9 @@ You can reach Katana Slice Manager at **[http://<katana_ip>:8000](http://<katana
 | Method | URI | Data | Description |
 | ------ | ------ | ------ | ------ |
 | GET | /api/slice | - | Returns a list of slices and their details | 
-| GET | /api/slice/<slice_id> | - | Returns the details of specific slice |
-| POST| /api/slice | [slice example file](https://github.com/medianetlab/katana/blob/master/NBI-Templates/slice_example.json) | Adds a new network slice |
-| GET | /api/slice/<slice_id>/time | - | Returns Deployment time report |
+| GET | /api/slice/<slice_id\> | - | Returns the details of specific slice |
+| POST| /api/slice | [GST Example]() | Adds a new network slice |
+| GET | /api/slice/<slice_id\>/time | - | Returns Deployment time report |
 
 ### Examples
 ```
@@ -113,151 +113,86 @@ http://10.100.129.104:8000/api/slice/b8a8465d-3499-458c-bfda-5610e5dab8f1
 ]
 ```
 
-## Registered End-to-End Services
+## Supported Slices by the Platform Infrastructure
 ### Available APIs
 
 | Method | URI | Data | Description |
 | ------ | ------ | ------ | ------ |
-| GET | /api/service | - | Returns a list of registered services and their details | 
-| GET | /api/service/<service_id> | - | Returns the details of specific service |
-| POST| /api/service | [service Config file](https://github.com/medianetlab/katana/blob/master/Config-files/service.json) | Add a new registered service |
-| DELETE | /api/service/<service_id> | - | Removes a registered service |
-| PUT | /api/service/<service_id> | [service Config file](https://github.com/medianetlab/katana/blob/master/Config-files/service.json) | Updates a registered service |
+| GET | /api/sst | - | Returns a list of registered services and their details | 
+| GET | /api/sst/<sst_id\> | - | Returns the details of specific service |
+| POST| /api/sst | [sst Config file]() | Add a new registered service |
+| DELETE | /api/sst/<sst_id\> | - | Removes a registered service |
+| PUT | /api/sst/<sst_id\> | [service Config file]() | Updates a registered service |
 
 ### Examples
 ```
-echo $(curl -X POST -H "Content-Type: application/json" -d @service.json http://10.100.129.104:8000/api/service)
+echo $(curl -X POST -H "Content-Type: application/json" -d @sst.json http://10.100.129.104:8000/api/service)
 
-['a05ee3e5-e19a-4b43-8d3c-b0e70bfd4380', 'c772c4c9-99e4-4a17-bf62-1e5ee44cfff8']
+75013b86-2676-47b3-8f73-29fbf99ce9b0
 ```
 ```
 curl -XGET  http://10.100.129.104:8000/api/service | python -m json.tool
 
 [
     {
-        "_id": "a05ee3e5-e19a-4b43-8d3c-b0e70bfd4380",
-        "created_at": 1559817804.16811,
-        "name": "NCSRD_embb",
-        "ns": [
-            {
-                "location": "core",
-                "name": "vepc",
-                "naps": [
-                    "ens1",
-                    "ens2"
-                ]
-            },
-            {
-                "location": "core",
-                "name": "firewall",
-                "naps": [
-                    "ens1"
-                ],
-                "ns_graph": [
-                    [
-                        {
-                            "nap": 1,
-                            "ns": "end_point"
-                        },
-                        {
-                            "nap": "ens1",
-                            "ns": "firewall"
-                        },
-                        {
-                            "nap": "ens1",
-                            "ns": "vepc"
-                        },
-                        {
-                            "nap": "ens2",
-                            "ns": "vepc"
-                        },
-                        {
-                            "nap": 2,
-                            "ns": "end_point"
-                        }
-                    ]
-                ]
-            }
-        ],
-        "type": "embb"
-    },
-    {
-        "_id": "c772c4c9-99e4-4a17-bf62-1e5ee44cfff8",
-        "created_at": 1559817804.1681461,
-        "name": "NCSRD_urllc",
-        "ns": [
-            {
-                "location": "minilab",
-                "name": "vepc",
-                "naps": [
-                    "ens1",
-                    "ens2"
-                ]
-            }
-        ],
-        "ns_graph": [
-            [
-                {
-                    "nap": 1,
-                    "ns": "end_point"
-                },
-                {
-                    "nap": "ens1",
-                    "ns": "vepc"
-                },
-                {
-                    "nap": "ens2",
-                    "ns": "vepc"
-                },
-                {
-                    "nap": 2,
-                    "ns": "end_point"
-                }
-            ]
-        ],
-        "type": "urllc"
+        "_id": "75013b86-2676-47b3-8f73-29fbf99ce9b0",
+        "created_at": 1577725175.2559555,
+        "sst": 1
     }
 ]
 
 ```
 ```
-curl -XGET  http://10.100.129.104:8000/api/service/"c772c4c9-99e4-4a17-bf62-1e5ee44cfff8" | python -m json.tool
+curl -XGET  http://10.100.129.104:8000/api/sst/75013b86-2676-47b3-8f73-29fbf99ce9b0 | python -m json.tool
 
 {
-    "_id": "c772c4c9-99e4-4a17-bf62-1e5ee44cfff8",
-    "created_at": 1559817804.1681461,
-    "name": "NCSRD_urllc",
-    "ns": [
+    "_id": "25241a0d-b76f-4c9d-bed7-8f8f01b11562",
+    "created_at": 1578403074.0041342,
+    "name": "5GCore",
+    "ns_list": [
         {
-            "location": "minilab",
-            "name": "vepc",
-            "naps": [
-                "ens1",
-                "ens2"
-            ]
+            "nfvo-id": "OSM6",
+            "ns-name": "5GCore_GW_nsd",
+            "nsd-id": "2ca6ab45-e9d5-4397-932b-787886c4984e",
+            "optional": false,
+            "placement": 1
+        },
+        {
+            "nfvo-id": "OSM6",
+            "ns-name": "5GCore_MME-HSS_nsd",
+            "nsd-id": "e47bb529-2c38-4b16-969a-fa9661f54824",
+            "optional": false,
+            "placement": 0
+        },
+        {
+            "nfvo-id": "OSM6",
+            "ns-name": "5GCore_PCRF_nsd",
+            "nsd-id": "9add5eeb-0cdd-46b5-a551-eedb133e0432",
+            "optional": true,
+            "placement": 1
+        },
+        {
+            "nfvo-id": "OSM6",
+            "ns-name": "dummy_ns",
+            "nsd-id": "tbd",
+            "optional": true,
+            "placement": 1
+        },
+        {
+            "nfvo-id": "OSM5",
+            "ns-name": "Amarisoft_vEPC",
+            "nsd-id": "a9ac7f6e-9b44-4f99-860b-db4c94794b4d",
+            "optional": false,
+            "placement": 0
         }
     ],
-    "ns_graph": [
-        [
-            {
-                "nap": 1,
-                "ns": "end_point"
-            },
-            {
-                "nap": "ens1",
-                "ns": "vepc"
-            },
-            {
-                "nap": "ens2",
-                "ns": "vepc"
-            },
-            {
-                "nap": 2,
-                "ns": "end_point"
-            }
-        ]
-    ],
-    "type": "urllc"
+    "pnf_list": [],
+    "sst": 2,
+    "supported_locations": [
+        "minilab",
+        "library",
+        "cosmote"
+    ]
 }
 ```
 
@@ -267,61 +202,53 @@ curl -XGET  http://10.100.129.104:8000/api/service/"c772c4c9-99e4-4a17-bf62-1e5e
 | Method | URI | Data | Description |
 | ------ | ------ | ------ | ------ |
 | GET | /api/nfvo | - | Returns a list of NFVO and their details | 
-| GET | /api/nfvo/<nfvo_id> | - | Returns the details of specific NFVO |
-| POST| /api/nfvo | [NFVO Config file](https://github.com/medianetlab/katana/blob/master/Config-files/nfvo.json) | Add a new NFVO instance |
-| DELETE | /api/nfvo/<nfvo_id> | - | Removes an NFVO instance |
-| PUT | /api/nfvo/<nfvo_id> | [NFVO Config file](https://github.com/medianetlab/katana/blob/master/Config-files/nfvo.json) | Updates a registered NFVO info |
+| GET | /api/nfvo/<nfvo_id\> | - | Returns the details of specific NFVO |
+| POST| /api/nfvo | [NFVO Config file]() | Add a new NFVO instance |
+| DELETE | /api/nfvo/<nfvo_id\> | - | Removes an NFVO instance |
+| PUT | /api/nfvo/<nfvo_id\> | [NFVO Config file]() | Updates a registered NFVO info |
 
 ### Examples
 ```
 echo $(curl -X POST -H "Content-Type: application/json" -d @nfvo.json http://10.100.129.104:8000/api/nfvo)
 
-98e1b60e-7d2f-491e-9341-3b464243c408
+1280229b-c25d-4fa6-b420-5eafb46cd347
 ```
 ```
 curl -XGET  http://10.100.129.104:8000/api/nfvo | python -m json.tool
 
-{
-    "_id": "98e1b60e-7d2f-491e-9341-3b464243c408",
-    "config": {
-        "network": "flat",
-        "network-mode": "provider",
-        "wim-sap": "wim-name-1"
+[
+    {
+        "_id": "ad7699c0-a7c0-4f88-9c19-7f6c87f71d20",
+        "created_at": 1577724536.1213048,
+        "nfvo_id": "OSM5",
+        "type": "OSM"
     },
-    "created_at": 1559818152.5329616,
-    "description": "This is a real NFVO to be added",
-    "location": "rack-5, NCSRD",
-    "name": "nfvo-real-osm",
-    "nfvoip": "10.200.64.55",
-    "nfvopassword": "********",
-    "nfvousername": "********",
-    "tenantname": "admin",
-    "token_id": "Qe3mVpzv1ARbZ4Yvp3vFKmyfyvalGSs2",
-    "type": "OSM",
-    "version": "5"
-}
+    {
+        "_id": "1280229b-c25d-4fa6-b420-5eafb46cd347",
+        "created_at": 1577724540.9773626,
+        "nfvo_id": "OSM6",
+        "type": "OSM"
+    }
+]
+
 ```
 ```
-curl -XGET  http://10.100.129.104:8000/api/nfvo/98e1b60e-7d2f-491e-9341-3b464243c408 | python -m json.tool
+curl -XGET  http://10.100.129.104:8000/api/nfvo/1280229b-c25d-4fa6-b420-5eafb46cd347 | python -m json.tool
 
 {
-    "_id": "98e1b60e-7d2f-491e-9341-3b464243c408",
-    "config": {
-        "network": "flat",
-        "network-mode": "provider",
-        "wim-sap": "wim-name-1"
-    },
-    "created_at": 1559818152.5329616,
-    "description": "This is a real NFVO to be added",
-    "location": "rack-5, NCSRD",
-    "name": "nfvo-real-osm",
-    "nfvoip": "10.200.64.55",
-    "nfvopassword": "********",
-    "nfvousername": "********",
+    "_id": "1280229b-c25d-4fa6-b420-5eafb46cd347",
+    "config": {},
+    "created_at": 1577724540.9773626,
+    "description": "NCSRD OSM Release 6",
+    "id": "OSM6",
+    "name": "Athens OSM6",
+    "nfvoip": "10.200.64.53",
+    "nfvopassword": "admin",
+    "nfvousername": "admin",
     "tenantname": "admin",
-    "token_id": "Qe3mVpzv1ARbZ4Yvp3vFKmyfyvalGSs2",
+    "tenants": {},
     "type": "OSM",
-    "version": "5"
+    "version": "6"
 }
 
 ```
@@ -332,39 +259,40 @@ curl -XGET  http://10.100.129.104:8000/api/nfvo/98e1b60e-7d2f-491e-9341-3b464243
 | Method | URI | Data | Description |
 | ------ | ------ | ------ | ------ |
 | GET | /api/wim | - | Returns a list of WIM and their details | 
-| GET | /api/wim/<wim_id> | - | Returns the details of specific WIM |
-| POST| /api/wim | [WIM Config file](https://github.com/medianetlab/katana/blob/master/Config-files/wim.json) | Add a new WIM instance |
-| DELETE | /api/wim/<wim_id> | - | Removes a WIM instance |
-| PUT | /api/wim/<wim_id> | [WIM Config file](https://github.com/medianetlab/katana/blob/master/Config-files/wim.json) | Updates a registered WIM info |
+| GET | /api/wim/<wim_id\> | - | Returns the details of specific WIM |
+| POST| /api/wim | [WIM Config file]() | Add a new WIM instance |
+| DELETE | /api/wim/<wim_id\> | - | Removes a WIM instance |
+| PUT | /api/wim/<wim_id\> | [WIM Config file]() | Updates a registered WIM info |
 
 ### Examples
 ```
 echo $(curl -X POST -H "Content-Type: application/json" -d @wim.json http://10.100.129.104:8000/api/wim)
 
-b655bb43-bafc-4271-b3f4-9265f3d89711
+6ee47f45-51cb-46e9-a4bf-60a11f86f611
 ```
 ```
 curl -XGET  http://10.100.129.104:8000/api/wim | python -m json.tool
 
 [
     {
-        "_id": "b655bb43-bafc-4271-b3f4-9265f3d89711",
-        "created_at": 1559818349.5475748,
-        "description": "Athens Platform WIM",
-        "name": "tnm-wim",
-        "url": "http://10.30.0.190:8000"
+        "_id": "6ee47f45-51cb-46e9-a4bf-60a11f86f611",
+        "created_at": 1577722847.5991163,
+        "wim_id": "test-wim"
     }
 ]
 ```
 ```
-curl -XGET  http://10.100.129.104:8000/api/wim/b655bb43-bafc-4271-b3f4-9265f3d89711 | python -m json.tool
+curl -XGET  http://10.100.129.104:8000/api/wim/6ee47f45-51cb-46e9-a4bf-60a11f86f611 | python -m json.tool
 
 {
-    "_id": "b655bb43-bafc-4271-b3f4-9265f3d89711",
-    "created_at": 1559818349.5475748,
-    "description": "Athens Platform WIM",
-    "name": "tnm-wim",
-    "url": "http://10.30.0.190:8000"
+    "_id": "6ee47f45-51cb-46e9-a4bf-60a11f86f611",
+    "created_at": 1577722847.5991163,
+    "description": "Test Katana WIM",
+    "id": "test-wim",
+    "name": "test-wim",
+    "slices": {},
+    "type": "odl-wim",
+    "url": "https://jsonplaceholder.typicode.com"
 }
 ```
 
@@ -374,86 +302,54 @@ curl -XGET  http://10.100.129.104:8000/api/wim/b655bb43-bafc-4271-b3f4-9265f3d89
 | Method | URI | Data | Description |
 | ------ | ------ | ------ | ------ |
 | GET | /api/vim | - | Returns a list of VIM and their details | 
-| GET | /api/vim/<vim_id> | - | Returns the details of specific VIM |
-| POST| /api/vim | [VIM Config file](https://github.com/medianetlab/katana/blob/master/Config-files/vim.json) | Add a new VIM instance |
-| DELETE | /api/vim/<vim_id> | - | Removes a VIM instance |
-| PUT | /api/vim/<vim_id> | [VIM Config file](https://github.com/medianetlab/katana/blob/master/Config-files/vim.json) | Updates a registered VIM info |
+| GET | /api/vim/<vim_id\> | - | Returns the details of specific VIM |
+| POST| /api/vim | [VIM Config file]() | Add a new VIM instance |
+| DELETE | /api/vim/<vim_id\> | - | Removes a VIM instance |
+| PUT | /api/vim/<vim_id\> | [VIM Config file]() | Updates a registered VIM info |
 
 ### Examples
 ```
 echo $(curl -X POST -H "Content-Type: application/json" -d @vim.json http://10.100.129.104:8000/api/vim)
 
-c74dbbb7-c092-487c-9fbc-87b3cc96d86e
+391b1daa-4b99-4006-b9af-b242eb46abef
 ```
 ```
 curl -XGET  http://10.100.129.104:8000/api/vim | python -m json.tool
 
 [
     {
-        "_id": "c74dbbb7-c092-487c-9fbc-87b3cc96d86e",
-        "admin_project_name": "admin",
-        "auth_url": "http://10.200.64.2:5000/v3/",
-        "created_at": 1559818553.571605,
-        "description": "This is a real VIM to be added",
-        "location": "core",
-        "name": "core_vim_1",
-        "nap": [
-            {
-                "dpid": "NonSDN",
-                "id": "eno2"
-            },
-            {
-                "dpid": "NonSDN",
-                "id": "eno3"
-            },
-            {
-                "dpid": "Celtics",
-                "id": "eno4",
-                "ports": [
-                    "11",
-                    "12"
-                ]
-            }
-        ],
-        "password": "*******",
+        "_id": "8b96c8b8-3861-4cdb-b506-bae9daa21953",
+        "created_at": 1577723214.5738564,
         "type": "openstack",
-        "username": "*******",
-        "version": "Queens"
+        "vim_id": "mnl_cloud"
+    },
+    {
+        "_id": "391b1daa-4b99-4006-b9af-b242eb46abef",
+        "created_at": 1577723219.312977,
+        "type": "openstack",
+        "vim_id": "minilab_vim"
     }
 ]
 ```
 ```
-curl -XGET  http://10.100.129.104:8000/api/vim/c74dbbb7-c092-487c-9fbc-87b3cc96d86e | python -m json.tool
+curl -XGET  http://10.100.129.104:8000/api/vim/391b1daa-4b99-4006-b9af-b242eb46abef | python -m json.tool
 
 {
-    "_id": "c74dbbb7-c092-487c-9fbc-87b3cc96d86e",
+    "_id": "391b1daa-4b99-4006-b9af-b242eb46abef",
     "admin_project_name": "admin",
-    "auth_url": "http://10.200.64.2:5000/v3/",
-    "created_at": 1559818553.571605,
-    "description": "This is a real VIM to be added",
-    "location": "core",
-    "name": "core_vim_1",
-    "nap": [
-        {
-            "dpid": "NonSDN",
-            "id": "eno2"
-        },
-        {
-            "dpid": "NonSDN",
-            "id": "eno3"
-        },
-        {
-            "dpid": "Celtics",
-            "id": "eno4",
-            "ports": [
-                "11",
-                "12"
-            ]
-        }
-    ],
-    "password": "*******",
+    "auth_url": "http://10.100.128.2:5000/v3/",
+    "config": {
+        "security_groups": "TBD"
+    },
+    "created_at": 1577723219.312977,
+    "description": "Edge VIM - IoRL/Minilab",
+    "id": "minilab_vim",
+    "location": "minilab",
+    "name": "minilab_vim",
+    "password": "ii70mseq",
+    "tenants": {},
     "type": "openstack",
-    "username": "*******",
+    "username": "admin",
     "version": "Queens"
 }
 
@@ -465,41 +361,287 @@ curl -XGET  http://10.100.129.104:8000/api/vim/c74dbbb7-c092-487c-9fbc-87b3cc96d
 | Method | URI | Data | Description |
 | ------ | ------ | ------ | ------ |
 | GET | /api/ems | - | Returns a list of EMS and their details | 
-| GET | /api/ems/<ems_id> | - | Returns the details of specific EMS |
-| POST| /api/ems | [EMS Config file](https://github.com/medianetlab/katana/blob/master/Config-files/ems.json) | Add a new EMS instance |
-| DELETE | /api/ems/<ems_id> | - | Removes a EMS instance |
-| PUT | /api/ems/<ems_id> | [EMS Config file](https://github.com/medianetlab/katana/blob/master/Config-files/ems.json) | Updates a registered EMS info |
+| GET | /api/ems/<ems_id\> | - | Returns the details of specific EMS |
+| POST| /api/ems | [EMS Config file]() | Add a new EMS instance |
+| DELETE | /api/ems/<ems_id\> | - | Removes a EMS instance |
+| PUT | /api/ems/<ems_id\> | [EMS Config file]() | Updates a registered EMS info |
 
 ### Examples
 ```
 echo $(curl -X POST -H "Content-Type: application/json" -d @ems.json http://10.100.129.104:8000/api/ems)
 
-e14c9416-e3f1-45e9-9fdc-d397d4aecb8f
+7264a56d-e419-4731-b3f9-78976dc80bdd
 ```
 ```
 curl -XGET  http://10.100.129.104:8000/api/ems | python -m json.tool
 
 [
     {
-        "_id": "e14c9416-e3f1-45e9-9fdc-d397d4aecb8f",
-        "created_at": 1559818753.2394924,
-        "description": "Athens Platform EMS",
-        "name": "athens_ems",
-        "url": "http://10.30.0.171:5000"
+        "_id": "9e78d91f-5425-4c04-a8c6-c6eb80451a59",
+        "created_at": 1577724562.6716278,
+        "ems_id": "test_ems"
+    },
+    {
+        "_id": "7264a56d-e419-4731-b3f9-78976dc80bdd",
+        "created_at": 1577724567.1723485,
+        "ems_id": "Amarisoft_EMS"
     }
 ]
 
 ```
 ```
-curl -XGET  http://10.100.129.104:8000/api/ems/e14c9416-e3f1-45e9-9fdc-d397d4aecb8f | python -m json.tool
+curl -XGET  http://10.100.129.104:8000/api/ems/7264a56d-e419-4731-b3f9-78976dc80bdd | python -m json.tool
+
+{
+    "_id": "7264a56d-e419-4731-b3f9-78976dc80bdd",
+    "created_at": 1577724567.1723485,
+    "description": "Athens Platform EMS",
+    "id": "Amarisoft_EMS",
+    "name": "athens_ems",
+    "type": "Amarisoft_EMS",
+    "url": "https://jsonplaceholder.typicode.com"
+}
+
+```
+
+## PDU
+### Available APIs
+
+| Method | URI | Data | Description |
+| ------ | ------ | ------ | ------ |
+| GET | /api/pdu | - | Returns a list of PDUs and their details | 
+| GET | /api/pdu/<pdu_id\> | - | Returns the details of specific PDU |
+| POST| /api/pdu | [PDU Config file]() | Add a new PDU instance |
+| DELETE | /api/pdu/<pdu_id\> | - | Removes a PDU instance |
+| PUT | /api/pdu/<pdu_id\> | [PDU Config file]() | Updates a registered PDU info |
+
+### Examples
+```
+echo $(curl -X POST -H "Content-Type: application/json" -d @pdu.json http://10.100.129.104:8000/api/pdu)
+
+e189a253-4c9b-4b5b-a66b-8c1d3229d819
+```
+```
+curl -XGET  http://10.100.129.104:8000/api/pdu | python -m json.tool
 
 [
     {
-        "_id": "e14c9416-e3f1-45e9-9fdc-d397d4aecb8f",
-        "created_at": 1559818753.2394924,
-        "description": "Athens Platform EMS",
-        "name": "athens_ems",
-        "url": "http://10.30.0.171:5000"
+        "_id": "e189a253-4c9b-4b5b-a66b-8c1d3229d819",
+        "created_at": 1578403792.045132,
+        "location": "Minilab",
+        "pdu_id": "AmarisoftENB"
     }
 ]
+
+```
+```
+curl -XGET  http://10.100.129.104:8000/api/pdu/e189a253-4c9b-4b5b-a66b-8c1d3229d819 | python -m json.tool
+
+{
+    "_id": "e189a253-4c9b-4b5b-a66b-8c1d3229d819",
+    "created_at": 1578403792.045132,
+    "description": "Amarisoft Minilab ENB",
+    "id": "AmarisoftENB",
+    "ip": "10.2.1.11",
+    "location": "Minilab",
+    "name": "AmarisoftENB",
+    "tenants": []
+}
+
+```
+
+## GST
+> GSTs are stored with each slice creation request
+
+### Available APIs
+
+| Method | URI | Data | Description |
+| ------ | ------ | ------ | ------ |
+| GET | /api/gst | - | Returns a list of GSTs and their details | 
+| GET | /api/gst/<gst_id\> | - | Returns the details of specific GST |
+
+### Examples
+```
+curl -XGET  http://10.100.129.104:8000/api/gst | python -m json.tool
+
+[
+    {
+        "_id": "f70fc0e5-c19b-4096-80f1-c53974510bbb"
+    }
+]
+
+```
+```
+curl -XGET  http://10.100.129.104:8000/api/gst/f70fc0e5-c19b-4096-80f1-c53974510bbb | python -m json.tool
+
+{
+    "_id": "f70fc0e5-c19b-4096-80f1-c53974510bbb",
+    "base_slice_descriptor": {
+        "base_slice_des_id": "5GCore_embb",
+        "base_slice_des_ref": null,
+        "coverage": [],
+        "delay_tolerance": true,
+        "deterministic_communication": null,
+        "device_velocity": null,
+        "group_communication_support": null,
+        "isolation_level": null,
+        "mission_critical_support": null,
+        "mmtel_support": null,
+        "mtu": null,
+        "nb_iot": null,
+        "network_DL_throughput": null,
+        "network_UL_throughput": null,
+        "nonIP_traffic": null,
+        "number_of_connections": null,
+        "number_of_terminals": null,
+        "positional_support": null,
+        "qos": [],
+        "radio_spectrum": [],
+        "simultaneous_nsi": null,
+        "terminal_density": null,
+        "ue_DL_throughput": null,
+        "ue_UL_throughput": null
+    },
+    "service_descriptor": {
+        "ns_list": [
+            {
+                "nfvo-id": "OSM5",
+                "ns-name": "Amarisoft_vEPC",
+                "nsd-id": "a9ac7f6e-9b44-4f99-860b-db4c94794b4d",
+                "optional": false,
+                "placement": 0
+            }
+        ]
+    },
+    "test_descriptor": null
+}
+
+```
+
+## Core Slice Descriptor
+> Is used by the GST in order to describe the core slice functions and parameters. Slice Descriptors are also stored from the GST when a new slice is created.
+
+### Available APIs
+
+| Method | URI | Data | Description |
+| ------ | ------ | ------ | ------ |
+| GET | /api/slice_des | - | Returns a list of Core Slice Descriptors and their details | 
+| GET | /api/slice_des/<slice_des_id\> | - | Returns the details of specific Core Slice Descriptor |
+| POST| /api/slice_des | Core Slice Descriptor Config file | Add a new Core Slice Descriptor instance |
+| DELETE | /api/slice_des/<slice_des_id\> | - | Removes a Core Slice Descriptor instance |
+| PUT | /api/slice_des/<slice_des_id\> | [Core Slice Descriptor Config file]() | Updates a Core Slice Descriptor info |
+
+### Examples
+```
+echo $(curl -X POST -H "Content-Type: application/json" -d @slice_des.json http://10.100.129.104:8000/api/slice_des)
+
+fb419cb5-e317-4f8f-be9c-a8e7c91495d1
+```
+```
+curl -XGET  http://10.100.129.104:8000/api/slice_des | python -m json.tool
+
+[
+    {
+        "_id": "fb419cb5-e317-4f8f-be9c-a8e7c91495d1",
+        "base_slice_des_id": "5GCore_embb"
+    }
+]
+
+
+```
+```
+curl -XGET  http://10.100.129.104:8000/api/slice_des/fb419cb5-e317-4f8f-be9c-a8e7c91495d1 | python -m json.tool
+
+{
+    "_id": "fb419cb5-e317-4f8f-be9c-a8e7c91495d1",
+    "base_slice_des_id": "5GCore_embb",
+    "base_slice_des_ref": null,
+    "coverage": [],
+    "delay_tolerance": true,
+    "deterministic_communication": null,
+    "device_velocity": null,
+    "group_communication_support": null,
+    "isolation_level": null,
+    "mission_critical_support": null,
+    "mmtel_support": null,
+    "mtu": null,
+    "nb_iot": null,
+    "network_DL_throughput": null,
+    "network_UL_throughput": null,
+    "nonIP_traffic": null,
+    "number_of_connections": null,
+    "number_of_terminals": null,
+    "positional_support": null,
+    "qos": [],
+    "radio_spectrum": [],
+    "simultaneous_nsi": null,
+    "terminal_density": null,
+    "ue_DL_throughput": null,
+    "ue_UL_throughput": null
+}
+
+```
+
+## Resources
+### Available APIs
+
+| Method | URI | Data | Description |
+| ------ | ------ | ------ | ------ |
+| GET | /api/resources | - | Returns a list of the platform available resources | 
+| GET | /api/resources/<location\> | - | Returns a list of the platform available resources for a specific location |
+
+### Examples
+```
+curl -XGET  http://10.100.129.104:8000/api/resources | python -m json.tool
+
+{
+    "PDUs": [
+        {
+            "id": "AmarisoftENB",
+            "location": "Minilab",
+            "name": "AmarisoftENB",
+            "tenants": []
+        }
+    ],
+    "VIMs": [
+        {
+            "avail_resources": null,
+            "id": "mnl_cloud",
+            "location": "core",
+            "max_resources": null,
+            "name": "core_vim",
+            "tenants": {},
+            "type": "openstack"
+        },
+        {
+            "avail_resources": null,
+            "id": "minilab_vim",
+            "location": "minilab",
+            "max_resources": null,
+            "name": "minilab_vim",
+            "tenants": {},
+            "type": "openstack"
+        }
+    ]
+}
+
+```
+```
+curl -XGET  http://10.100.129.104:8000/api/resources/minilab | python -m json.tool
+
+{
+    "PDUs": [],
+    "VIMs": [
+        {
+            "avail_resources": null,
+            "id": "minilab_vim",
+            "location": "minilab",
+            "max_resources": null,
+            "name": "minilab_vim",
+            "tenants": {},
+            "type": "openstack"
+        }
+    ]
+}
+
 ```
