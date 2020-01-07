@@ -1,27 +1,32 @@
 # Katana CLI Tool
-Alongside Katana Slice Manager, a CLI tool is installed that consumes Katana's REST APIs described in [NBI page](nbi.md)
+Alongside Katana Slice Manager, a CLI tool is installed that consumes Katana's REST APIs described in [NBI page](nbi)
 
 ## Command Structure
 The structure of each command is `katana <target_component> <action> [argument] [options]`
 > You can use the `--help` option for the manual
 ## Target Components
-| target | description |
-| ------ | ------ |
-| slice | deployed slices |
-| sst | supported sst by the platform |
-| nfvo | registered NFVO instances |
-| wim | registered WIM instances |
-| vim | registered VIM instances | 
-| ems | registered EMS instances |
+| target | description | actions |
+| ------ | ------ | ------ |
+| slice | deployed slices | ls, inspect, add, rm |
+| sst | supported sst by the underlying platform | ls, inspect, add, update, rm |
+| nfvo | registered NFVO instances | ls, inspect, add, update, rm |
+| wim | registered WIM instances | ls, inspect, add, update, rm |
+| vim | registered VIM instances | ls, inspect, add, update, rm |
+| ems | registered EMS instances | ls, inspect, add, update, rm |
+| pdu | registered PDU instances | ls, inspect, add, update, rm |
+| gst | received GSTs | ls, inspect |
+| slice_des | descriptors of the core slice that can be referenced by the GST | ls, inspect, add, update, rm |
+| resources | available platform resources | ls, inspect, add, update, rm |
+
 
 ## Actions
 | action | description |
 | ------ | ------ |
 | ls | Return a list of the defined target |
-| inspect \<id\> | Return details for the id of the defined target |
-| add -f \<config-file\> | Add a new instance of the defined target |
-| rm \<id\> | Remove an instance of the defined target |
-| update \<id> | Update an instance of the defined target | 
+| inspect <id\> | Return details for the id of the defined target |
+| add -f <config-file\> | Add a new instance of the defined target |
+| rm <id\> | Remove an instance of the defined target |
+| update <id\> | Update an instance of the defined target | 
 
 ## Arguments & Options
 * Arguments are the id of the target component
