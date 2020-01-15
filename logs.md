@@ -2,11 +2,8 @@
 Katana exports logs in both local host machine and remote log server
 
 ## Local Host
-### Container Logs
-Run the script `sudo ./katana-container-logs.sh` to view the logs of the container which contains the Slice Manager Application
-> Note that it needs root privileges
-### Katana application
-Run the script `sudo ./katana-logs.sh` to view the logs of the katana logs only.
+Use the command `katana log` to examine logs from both katana-mngr and katana-nbi containers
+> Katana writes the logs in files on the localhost, in katana-mngr and katana-nbi directories
 
 ## Remote log server
 Edit the file [docker-compose.yaml](https://github.com/medianetlab/katana/blob/master/katana-mngr/docker-compose.yaml) in the katana-mngr directory. Uncomment the logging part, replacing the IP, port and protocol of the remote log server (e.g. Graylog).
