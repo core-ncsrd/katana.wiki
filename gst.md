@@ -1,28 +1,35 @@
-# Katana Slice Information Model - Generic Slice Template (GST)
+ Katana Slice Information Model - Generic Slice Template (GST)
 
-## Introduction
-The Generic Slice Template (GST) is a set of attributes that can characterise a type
-of network slice/service. GST is generic and is not tied to any specific network deployment.
-The NEtwork Slice Type (NEST) is a GST filled with values. The attributes and their values
-are assigned to fulfil a given set of requirements derived from a network slice customer use
-case. The NEST is an input to the network slice (instance) preparation performed by the
-Network Slice Manager. One or more NSIs (Network Slice Instance
-as defined in 3GPP TS 23.501) can be created out of the same NEST, but also existing
-NSI(s) may be reused
+## Roles in network slicing
+Multiple roles related to network slicing are specified in 3GPP TS 28.530. In this document the following roles are used:
+• Communication Service Customer (CSC): Uses communication services, e.g. end user, tenant, vertical.
+• Communication Service Provider (CSP): Provides communication services. Designs, builds and operates its communication services. The CSP provided communication service can be built with or without network slice.
+• Network Operator (NOP): Provides network services. Designs, builds and operates its networks to offer such services.
+• Network Slice Customer (NSC): The Communication Service Provider (CSP) or Communication Service Customer (CSC) who uses Network Slice as a Service.
+• Network Slice Provider (NSP): The Communication Service Provider (CSP) or Network Operator (NOP) who provides Network Slice as a Service.
 
-A GST is sent to Katana Slice Manager with a slice creation request. It is then parsed by the Slice Mapping process, which, in combination with the supported slices by the underlying infrastructure (see [Supported Slices](sst)), creates the NEST, a specific description of the slice to be created
+## GST and NEST
+The Generic Slice Template (GST) is a set of attributes that can characterise a type of network slice/service. GST is generic and is not tied to any specific network deployment. The NEtwork Slice Type (NEST) is a GST filled with values. The attributes and their values are assigned to fulfil a given set of requirements derived from a network slice customer use case. The NEST is an input to the network slice (instance) preparation performed by the Network Slice Manager. One or more NSIs (Network Slice Instance as defined in 3GPP TS 23.501) can be created out of the same NEST, but also existing NSI(s) may be reused
 
-## Structure
-Katana GST is used for the creation of new slices. It has three sections:
+A NEST is sent to Katana Slice Manager with a slice creation request. It is then parsed by the Slice Mapping process, which, in combination with the supported slices by the underlying infrastructure (see [Supported Slices](sst)), creates the slice.
 
-* **Core Slice Descriptor (slice_descriptor):** Describe the core slice functions and parameters
-* **Network Services Descriptor (service_descriptor):** Include extra network services to be instantiated alongside the core slice functions
-* **Test Descriptor (test_descriptor):** Include tests that Katana will run on the new slice
+## How to use
+### Structure
+Katana Slice GST is used for the creation of new slices. It has three sections:
+
+* Slice Descriptor (slice_descriptor)
+* Vertical Services Descriptor (service_descriptor)
+* Test Descriptor (test_descriptor)
 
 > Slice Descriptor is mandatory object while the other two are optional.
 These descriptors define parameters that will be used for the creation of the new slice.
 
-Slice Descriptors can have a defined id parameter. If they do, they are stored in a database when Katana receives a new GST. That way a new GST can just have a reference field to an on-boarded slice descriptor. In addition to that, you can directly on-board core slice descriptor before the Slice Creation, that will be later used by a GST as a reference. Finally, you can reference a previously on-boarded descriptor on a GST, and also define some parameter values for that sector. This will use the referenced descriptor as a base, replacing the parameters with the ones defined on the GST.
+### On-board descriptors
+Descriptors for each sections can be on-boarded to Katana Slice Manager before the slice creation phase. Katana returns lists with all the onboarded descriptors. The on-boarded descriptors can be referenced in a GST during the creation of a slice, instead of defining a new descriptor on the GST.
+
+### Overwrite parameter values of a referenced descriptor
+You can reference a previously on-boarded descriptor on a GST, and also define some parameter values for that sector. This will use the referenced descriptor as a base, replacing the parameters with the ones defined on the GST.
+
 
 ## Sources
 The GST is based on the [GSMA GST v1.0](https://www.gsma.com/newsroom/wp-content/uploads//NG.116-v1.0.pdf)
@@ -32,6 +39,12 @@ Katana Slice Information Model follows the JSON Schema model, on which OpenAPIs 
 
 * [Source](http://json-schema.org/)
 * [Understanding JSON Schema](http://json-schema.org/understanding-json-schema/UnderstandingJSONSchema.pdf)
+
+## Useful Tools
+* [JSON Validator](https://jsonlint.com/)
+* [YAML Validator](http://www.yamllint.com/)
+* [JSON Schema Validator](https://json-schema-validator.herokuapp.com/)
+* [JSON Schema Generator](https://jsonschema.net/)
 
 ## GST JSON Model
 ```
