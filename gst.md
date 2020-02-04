@@ -2,11 +2,12 @@
 
 ## Roles in network slicing
 Multiple roles related to network slicing are specified in 3GPP TS 28.530. In this document the following roles are used:
-• Communication Service Customer (CSC): Uses communication services, e.g. end user, tenant, vertical.
-• Communication Service Provider (CSP): Provides communication services. Designs, builds and operates its communication services. The CSP provided communication service can be built with or without network slice.
-• Network Operator (NOP): Provides network services. Designs, builds and operates its networks to offer such services.
-• Network Slice Customer (NSC): The Communication Service Provider (CSP) or Communication Service Customer (CSC) who uses Network Slice as a Service.
-• Network Slice Provider (NSP): The Communication Service Provider (CSP) or Network Operator (NOP) who provides Network Slice as a Service.
+
+- Communication Service Customer (CSC): Uses communication services, e.g. end user, tenant, vertical
+- Communication Service Provider (CSP): Provides communication services. Designs, builds and operates its communication services. The CSP provided communication service can be built with or without network slice
+- Network Operator (NOP): Provides network services. Designs, builds and operates its networks to offer such services
+- Network Slice Customer (NSC): The Communication Service Provider (CSP) or Communication Service Customer (CSC) who uses Network Slice as a Service 
+- Network Slice Provider (NSP): The Communication Service Provider (CSP) or Network Operator (NOP) who provides Network Slice as a Service
 
 ![Slicing Roles](uploads/SlicingRoles.png)
 
@@ -324,10 +325,6 @@ Katana Slice Information Model follows the JSON Schema model, on which OpenAPIs 
                 "type": "number",
                 "enum": [0, 1],
                 "description": "1: Core, 2: Edge"
-              },
-              "ems-id": {
-                "type": "string",
-                "description": "Optional - Defines the EMS that is responsible for D1&2 configuration"
               }
             }
           }
