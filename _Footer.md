@@ -7,7 +7,7 @@
 - [Katana CLI tool](cli)
 - [Katana Web UI](gui)
 - [Generic network Slice Template (GST)](gst)
-- [Supported SST](sst)
+- [Supported Network Functions](function)
 - [Integration with Coordination Layer (TAP)](tap)
 - [SBI](sbi)
 - [Deployment Time Measurements](time)

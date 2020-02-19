@@ -18,181 +18,87 @@ echo $(curl -X POST -H "Content-Type: application/json" -d @slice_example.json h
 
 b8a8465d-3499-458c-bfda-5610e5dab8f1
 ```
-```
-curl -XGET  http://10.100.129.104:8000/api/slice | python -m json.tool
 
-[
-    {
-        "_id": "b8a8465d-3499-458c-bfda-5610e5dab8f1",
-        "created_at": 1559819045.742592,
-        "nsi": {
-            "description": "test-slice",
-            "id": "test-slice",
-            "name": "test-slice",
-            "nsd-ref": [
-                {
-                    "id": "a9ac7f6e-9b44-4f99-860b-db4c94794b4d",
-                    "name": "vepc",
-                    "short-name": "vepc"
-                }
-            ],
-            "radio-ref": {
-                "location": "minilab"
-            },
-            "short-name": "test-slice",
-            "type": "embb",
-            "wim-ref": {
-                "bidirectional": true,
-                "endpoint-segment": [
-                    {
-                        "ip": "10.201.0.101",
-                        "service_id": "enodeb",
-                        "service_name": "enodeb"
-                    },
-                    {
-                        "service_id": "internet",
-                        "service_name": "enodeb"
-                    }
-                ],
-                "link_params": {
-                    "bw": "N",
-                    "latency": "N"
-                },
-                "topology": "ELAN"
-            }
-        },
-        "status": "Activation"
-    }
-]
-```
-```
-http://10.100.129.104:8000/api/slice/b8a8465d-3499-458c-bfda-5610e5dab8f1
-
-[
-    {
-        "_id": "b8a8465d-3499-458c-bfda-5610e5dab8f1",
-        "created_at": 1559819045.742592,
-        "nsi": {
-            "description": "test-slice",
-            "id": "test-slice",
-            "name": "test-slice",
-            "nsd-ref": [
-                {
-                    "id": "a9ac7f6e-9b44-4f99-860b-db4c94794b4d",
-                    "name": "vepc",
-                    "short-name": "vepc"
-                }
-            ],
-            "radio-ref": {
-                "location": "minilab"
-            },
-            "short-name": "test-slice",
-            "type": "embb",
-            "wim-ref": {
-                "bidirectional": true,
-                "endpoint-segment": [
-                    {
-                        "ip": "10.201.0.101",
-                        "service_id": "enodeb",
-                        "service_name": "enodeb"
-                    },
-                    {
-                        "service_id": "internet",
-                        "service_name": "enodeb"
-                    }
-                ],
-                "link_params": {
-                    "bw": "N",
-                    "latency": "N"
-                },
-                "topology": "ELAN"
-            }
-        },
-        "status": "Activation"
-    }
-]
-```
-
-## Supported Slices by the Platform Infrastructure
+## Supported Network Functions by the Platform Infrastructure
 ### Available APIs
 
 | Method | URI | Data | Description |
 | ------ | ------ | ------ | ------ |
-| GET | /api/sst | - | Returns a list of supprted sst and their details | 
-| GET | /api/sst/<sst_id\> | - | Returns the details of specific sst |
-| POST| /api/sst | [sst Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/supported_sst_model.json) | Add a new supported sst |
-| DELETE | /api/sst/<sst_id\> | - | Removes a supported sst |
-| PUT | /api/sst/<sst_id\> | [service Config file](https://github.com/medianetlab/katana-slice_manager/blob/master/katana-schemas/supported_sst_model.json) | Updates a registered service |
+| GET | /api/function | - | Returns a list of supported network function and their details | 
+| GET | /api/function/<function_id\> | - | Returns the details of specific network function |
+| POST| /api/function | [function Config file](https://github.com/medianetlab/katana-slice_manager/tree/master/example_config_files/Functions) | Add a new supported network function |
+| DELETE | /api/function/<function_id\> | - | Removes a supported network function |
+| PUT | /api/function/<function_id\> | [Netwotk Function Config file](https://github.com/medianetlab/katana-slice_manager/tree/master/example_config_files/Functions) | Updates a registered Network Function |
 
 ### Examples
 ```
-echo $(curl -X POST -H "Content-Type: application/json" -d @sst.json http://10.100.129.104:8000/api/service)
+echo $(curl -X POST -H "Content-Type: application/json" -d @function.json http://10.100.129.104:8000/api/function)
 
-75013b86-2676-47b3-8f73-29fbf99ce9b0
+16600f0e-1120-496d-8053-51fc82fe3b72
 ```
 ```
-curl -XGET  http://10.100.129.104:8000/api/service | python -m json.tool
+curl -XGET  http://10.100.129.104:8000/api/function | python -m json.tool
 
 [
     {
-        "_id": "75013b86-2676-47b3-8f73-29fbf99ce9b0",
-        "created_at": 1577725175.2559555,
-        "sst": 1
+        "_id": "16600f0e-1120-496d-8053-51fc82fe3b72",
+        "created_at": 1582114017.0287354,
+        "func": "Core",
+        "func_id": "O5GCore_Core",
+        "gen": "5G",
+        "loc": "Core",
+        "type": "Virtual"
     }
 ]
 
 ```
 ```
-curl -XGET  http://10.100.129.104:8000/api/sst/75013b86-2676-47b3-8f73-29fbf99ce9b0 | python -m json.tool
+curl -XGET  http://10.100.129.104:8000/api/function/16600f0e-1120-496d-8053-51fc82fe3b72 | python -m json.tool
 
 {
-    "_id": "25241a0d-b76f-4c9d-bed7-8f8f01b11562",
-    "created_at": 1578403074.0041342,
-    "name": "5GCore",
+    "_id": "16600f0e-1120-496d-8053-51fc82fe3b72",
+    "created_at": 1582114017.0287354,
+    "ems-id": "test-ems",
+    "func": 0,
+    "gen": 5,
+    "id": "O5GCore_Core",
+    "location": "Core",
+    "name": "O5GCore_Core",
     "ns_list": [
         {
-            "nfvo-id": "OSM6",
+            "nfvo-id": "OSM5",
             "ns-name": "5GCore_GW_nsd",
-            "nsd-id": "2ca6ab45-e9d5-4397-932b-787886c4984e",
-            "optional": false,
-            "placement": 1
-        },
-        {
-            "nfvo-id": "OSM6",
-            "ns-name": "5GCore_MME-HSS_nsd",
-            "nsd-id": "e47bb529-2c38-4b16-969a-fa9661f54824",
+            "nsd-id": "f27602a7-173d-4ead-ac7e-79bfbdfdaf44",
             "optional": false,
             "placement": 0
-        },
-        {
-            "nfvo-id": "OSM6",
-            "ns-name": "5GCore_PCRF_nsd",
-            "nsd-id": "9add5eeb-0cdd-46b5-a551-eedb133e0432",
-            "optional": true,
-            "placement": 1
-        },
-        {
-            "nfvo-id": "OSM6",
-            "ns-name": "dummy_ns",
-            "nsd-id": "tbd",
-            "optional": true,
-            "placement": 1
         },
         {
             "nfvo-id": "OSM5",
-            "ns-name": "Amarisoft_vEPC",
-            "nsd-id": "a9ac7f6e-9b44-4f99-860b-db4c94794b4d",
+            "ns-name": "5GCore_MME-HSS_nsd",
+            "nsd-id": "91e16ae4-d9f9-4787-aebf-e058dcf9d05f",
             "optional": false,
+            "placement": 0
+        },
+        {
+            "nfvo-id": "OSM5",
+            "ns-name": "5GCore_PCRF_nsd",
+            "nsd-id": "551b27ec-4903-4877-ac46-96e91a1e0d7a",
+            "optional": true,
+            "placement": 0
+        },
+        {
+            "nfvo-id": "OSM5",
+            "ns-name": "dummy_ns",
+            "nsd-id": "65373e5a-679d-46b7-898a-e304652e5102",
+            "optional": true,
             "placement": 0
         }
     ],
-    "pnf_list": [],
-    "sst": 2,
-    "supported_locations": [
-        "minilab",
-        "library",
-        "cosmote"
-    ]
+    "shared": {
+        "availability": true
+    },
+    "tenants": [],
+    "type": 0
 }
 ```
 

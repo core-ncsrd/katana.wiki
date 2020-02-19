@@ -24,8 +24,8 @@ Before start using Katana for the management of network slices, the administrato
 - **EMS (Optional)**: Register the EMSs that will be responsible for configuring the RAN functions that will be part of the Slice. If no EMS is added during a slice creation phase, the slice will still be created, but the RAN functions will not be configured
 - **PDUs (Optional)**: Register the PDUs in the platform that will be used for hosting PNFs. It is mandatory to add a PDU if the slice includes the deployment of PNFs
 > Refer to [SBI Documentation Page](sbi) for details regarding how to configure Southbound components
-2. Add the slice types that are supported by the underlying platform infrastructure. These will be used during the Slice Mapping phase by the Slice Manager in order to map the slice requirements with the actual slices that are supported by the platform.
-> Refer to [Supported Slices](sst) for further documentation
+2. Add the network functions that are supported by the underlying platform infrastructure. These will be used during the Slice Mapping phase by the Slice Manager in order to map the slice requirements with the actual slices that are supported by the platform.
+> Refer to [Supported Network Functions](functions) for further documentation
 ### Slice Creation
 Create a GST file based on the [Generic network Slice Template](gst) and pass it to the slice manager via the CLI tool or the REST API to start the creation of a slice. Katana returns a slice ID for slice monitoring and management purposes.
 ## Stop katana
