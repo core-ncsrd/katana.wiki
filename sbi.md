@@ -12,7 +12,7 @@ Current version of the Slice Manager supports the following components:
 
 | VIM | NFVO | WIM | EMS | PDU |
 | ------ | ------ | ------ | ------ | ------ |
-| OpenStack (Queens & Rocky)| OSM (5 & 6) | Athens Platform ODL WIM | Athens Platform Amarisoft EMS | Any |
+| OpenStack (Queens, Rocky & Stein)| OSM (5 - 8) | Athens Platform ODL WIM | Athens Platform Amarisoft EMS | Any |
 | OpenNebula |
 
 Katana Slice Manager communicates with these components using REST APIs
