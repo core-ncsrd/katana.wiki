@@ -1,19 +1,20 @@
 # Supported Network Functions
+
 ## Introduction
 
 Katana Slice Manager keeps a repository with all the Network Functions that are supported by the underlying platform infrastructure. The Network Functions are selected by the Katana Slice Mapping module when the slice sst is defined. Then, they are used for the actual deployment of the Slice by Katana LCM module, after the placement process is completed.
 
-
 ## Use
-Before the slice creation phase, Katana admin must add the supported Network Functions by the underlying platform. There are three ways to do that: 
 
-* Use the REST API at http://<katana_IP>:8001/api/function. Refer [NBI REST API docs](nbi) to for more information regarding this API.
+Before the slice creation phase, Katana admin must add the supported Network Functions by the underlying platform. There are three ways to do that:
+
+* Use the REST API at <<http://<katana_IP>:8001/api/function>>. Refer [NBI REST API docs](nbi) to for more information regarding this API.
 * Use the `katana function <action> [id] [-f file]` command. Refer to [katana cli tool docs](cli) for more information regarding this command.
-* Use the [Web UI](gui).
 
 > Example [supported Network Functions](https://github.com/medianetlab/katana-slice_manager/tree/master/example_config_files/Functions)
 
-## The JSON Schema model for the supported Network Functions:
+## The JSON Schema model for the supported Network Functions
+
 ```json
 {
   "$schema": "http://json-schema.org/draft-07/schema#",

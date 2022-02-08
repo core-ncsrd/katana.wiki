@@ -1,14 +1,13 @@
-## Content
+# Content
+
 - [Katana Wiki Home](Home)
 - [What is Katana](arch)
 - [Katana Versioning Policy](versioning)
 - [User Guide](user_guide)
 - [NBI REST APIs](nbi)
 - [Katana CLI tool](cli)
-- [Katana Web UI](gui)
 - [Generic network Slice Template (GST)](gst)
 - [Supported Network Functions](function)
-- [Integration with Coordination Layer (TAP)](tap)
 - [SBI](sbi)
 - [Deployment Time Measurements](time)
 - [Logging](logs)

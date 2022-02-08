@@ -7,21 +7,21 @@ Katana Slice Manager is based on a highly modular architecture, built as a group
 | Component | Operation | Phase |
 | --- | --- | --- |
 | VIM | Create a new Tenant | Slice Creation – Resource Provisioning |
-| VIM |	Get information about VIM available resources | Slice Creation – Placement |
-| VIM |	Delete a Tenant | Slice Termination |
+| VIM | Get information about VIM available resources | Slice Creation – Placement |
+| VIM | Delete a Tenant | Slice Termination |
 | NFVO | Read Network Service Descriptors (NSDs) and Virtual Functions Descriptors (VNFDs) | Slice Creation – Placement |
 | NFVO | Add a new VIM account (VIM Tenant) | Slice Creation – Resource Provisioning |
 | NFVO | Instantiate a new NS | Slice Creation – Activation |
-| NFVO | Read NS Records (NSRs) and VNF Records (VNFRs)	| Slice Creation – Activation |
+| NFVO | Read NS Records (NSRs) and VNF Records (VNFRs) | Slice Creation – Activation |
 | NFVO | Delete an instantiated NS | Slice Termination |
 | NFVO | Delete a VIM account (VIM Tenant) | Slice Termination |
 | WIM | Create the transport network graph | Slice Creation – Resource Provisioning |
-| WIM |	Activate the network traffic steering for a network slice | Slice Creation – Activation |
-| WIM |	Delete the transport network graph | Slice Termination |
+| WIM | Activate the network traffic steering for a network slice | Slice Creation – Activation |
+| WIM | Delete the transport network graph | Slice Termination |
 | EMS | Reserve RAN components |Slice Creation – Resource Provisioning |
-| EMS |	Configure and start RAN services | Slice Creation – Activation |
-| EMS |	Terminate RAN services | Slice Termination |
-| EMS |	Release RAN components | Slice Termination |
+| EMS | Configure and start RAN services | Slice Creation – Activation |
+| EMS | Terminate RAN services | Slice Termination |
+| EMS | Release RAN components | Slice Termination |
 
 Most of these actions can be performed with simple API calls to the endpoints that are available by the southbound components. During the slice creation phase, the Slice Manager generates data that will be consumed by the EMS and the WIM in order to instantiate and configure the parts of the slice for which they are responsible. This data is in the form of JSON files, which are defined with the use of [JSON Schemas](https://github.com/medianetlab/katana-slice_manager/tree/master/katana-schemas/sbi-messages). The JSON Schema is a vocabulary that allows to annotate and validate JSON documents. Each plugin must be able to read and translate the data to component-specific messages.
 
